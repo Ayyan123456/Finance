@@ -1,0 +1,224 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WealthWise – Master Your Money</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      margin: 0;
+      background-color: #f5f7fa;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(120deg, #1e88e5, #42a5f5);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.2em;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    nav {
+      background-color: #1565c0;
+      text-align: center;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 15px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      background-color: white;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #1565c0;
+      border-left: 5px solid #1976d2;
+      padding-left: 10px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+    button {
+      background-color: #1976d2;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background-color: #0d47a1;
+    }
+    .result {
+      font-weight: bold;
+      margin-top: 10px;
+      color: #1976d2;
+    }
+    ul {
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+    footer {
+      background-color: #0d47a1;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+    .highlight {
+      color: #1976d2;
+      font-weight: bold;
+    }
+    .two-col {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .col {
+      flex: 1;
+      min-width: 300px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💰 WealthWise</h1>
+    <p>Take charge of your money, plan your future, and watch your wealth grow — because financial wisdom begins with you.</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#planner">Budget Planner</a>
+    <a href="#advisor">Saving Advisor</a>
+    <a href="#converter">Currency Converter</a>
+    <a href="#tips">Investment Tips</a>
+    <a href="#news">Market News</a>
+  </nav>
+
+  <section id="about">
+    <h2>About WealthWise</h2>
+    <p>
+      You should make a website — not just any website, but your best work yet. Let it reflect your dedication, creativity, and skill.
+      <span class="highlight">WealthWise</span> is built to help people manage their money better, learn smart saving strategies, and grow their financial awareness.
+      With a mix of planning tools, guides, and insights, it empowers users to take control of their financial life.
+    </p>
+  </section>
+
+  <section id="planner">
+    <h2>Budget Planner</h2>
+    <p>Enter your income and monthly expenses to calculate your remaining balance.</p>
+    <input type="number" id="income" placeholder="Monthly Income (e.g. 100000)">
+    <input type="number" id="expense" placeholder="Monthly Expenses (e.g. 60000)">
+    <button onclick="calculateBudget()">Calculate</button>
+    <p id="balance" class="result">Remaining Balance: --</p>
+  </section>
+
+  <section id="advisor">
+    <h2>Saving Advisor</h2>
+    <p>
+      Using the <span class="highlight">50/30/20 Rule</span> — allocate 50% of your income for needs, 30% for wants, and 20% for savings or investments.
+    </p>
+    <button onclick="showPlan()">Show My Saving Plan</button>
+    <p id="savingPlan" class="result">Your savings breakdown will appear here.</p>
+  </section>
+
+  <section id="converter">
+    <h2>Currency Converter (USD ➜ PKR)</h2>
+    <input type="number" id="usd" placeholder="Enter USD amount">
+    <input type="number" id="rate" placeholder="Exchange rate (default 280)" value="280">
+    <button onclick="convert()">Convert</button>
+    <p id="pkr" class="result">PKR: --</p>
+  </section>
+
+  <section id="tips">
+    <h2>Investment & Saving Tips</h2>
+    <div class="two-col">
+      <div class="col">
+        <h3>💡 Investment Tips</h3>
+        <ul>
+          <li>Diversify your investments to minimize risks.</li>
+          <li>Invest early — compounding works best over time.</li>
+          <li>Research before investing — understand what you buy.</li>
+          <li>Focus on long-term stability, not quick profits.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>💰 Saving Tips</h3>
+        <ul>
+          <li>Automate your savings — set it and forget it.</li>
+          <li>Set clear goals for your savings and track progress.</li>
+          <li>Cut unnecessary subscriptions and impulse spending.</li>
+          <li>Review your budget monthly to stay consistent.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <h2>Market News & Insights</h2>
+    <p><strong>📊 Global Markets:</strong> Stock markets remain volatile as inflation rates and global trade shifts continue to impact investor confidence.</p>
+    <p><strong>💹 Crypto Update:</strong> Bitcoin regains strength as institutional investors increase holdings, signaling renewed optimism.</p>
+    <p><strong>🏦 Finance Tip:</strong> Review your portfolio quarterly — diversification is the best defense against uncertainty.</p>
+  </section>
+
+  <footer>
+    <p>© 2025 WealthWise | Designed with 💙 and purpose | Contact: support@wealthwise.com</p>
+  </footer>
+
+  <script>
+    function calculateBudget() {
+      const income = parseFloat(document.getElementById("income").value) || 0;
+      const expense = parseFloat(document.getElementById("expense").value) || 0;
+      const balance = income - expense;
+      document.getElementById("balance").textContent = "Remaining Balance: " + balance.toFixed(2);
+    }
+
+    function showPlan() {
+      const income = parseFloat(document.getElementById("income").value);
+      if (!income || income <= 0) {
+        document.getElementById("savingPlan").textContent = "⚠️ Please enter a valid income first!";
+        return;
+      }
+      const needs = income * 0.5;
+      const wants = income * 0.3;
+      const savings = income * 0.2;
+      document.getElementById("savingPlan").innerHTML = `
+        🏠 Needs: <strong>${needs.toFixed(2)}</strong><br>
+        🎉 Wants: <strong>${wants.toFixed(2)}</strong><br>
+        💰 Savings & Investments: <strong>${savings.toFixed(2)}</strong>
+      `;
+    }
+
+    function convert() {
+      const usd = parseFloat(document.getElementById("usd").value) || 0;
+      const rate = parseFloat(document.getElementById("rate").value) || 280;
+      const pkr = usd * rate;
+      document.getElementById("pkr").textContent = "PKR: " + pkr.toFixed(2);
+    }
+  </script>
+</body>
+</html>
